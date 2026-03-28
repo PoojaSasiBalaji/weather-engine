@@ -44,20 +44,13 @@ function processOrder(order, weather) {
   return order;
 }
 
-async function main() {
-  const orders = await loadOrders();
+const express = require("express");
+const app = express();
 
-  const weatherData = await Promise.all(
-    orders.map(o => fetchWeather(o.city))
-  );
+app.get("/", async (req, res) => {
+  await main();
+  res.send("✅ Weather processing completed");
+});
 
-  const updated = orders.map((o, i) =>
-    processOrder(o, weatherData[i])
-  );
-
-  await saveOrders(updated);
-
-  console.log("✅ Done bro check orders_updated.json");
-}
-
-main();
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("Server running on port " + PORT));
